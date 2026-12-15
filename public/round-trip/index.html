@@ -97,9 +97,12 @@ html.embedded,html.embedded body{background:var(--forest)}
 .loop{margin:0}
 .loop svg{width:100%;height:auto;display:block;overflow:visible}
 .loop text{font-family:"Archivo",system-ui,sans-serif}
+.how li{transition:opacity .35s}
+.how.sync li{opacity:.45}
+.how.sync li.on{opacity:1}
 .loop #v-l2 text,.loop #v-l1 text{transition:none}
 @media(max-width:820px){.loop{max-width:560px;margin:8px auto 0;width:100%}}
-@media(max-width:600px){.loop .sub{font-size:25px}.loop .node{font-size:22px}.loop .key{font-size:23px}.loop .big{font-size:50px}}
+@media(max-width:600px){.loop .node{font-size:20px}.loop .key{font-size:20px}}
 </style>
 <section class="how" id="how">
   <div class="wrap split">
@@ -109,21 +112,23 @@ html.embedded,html.embedded body{background:var(--forest)}
       <ol id="steps"></ol>
     </div>
     <figure class="loop">
-      <svg id="visit" viewBox="0 0 560 420" role="img" aria-label="Each week, one visit on the same evening: we arrive at your door with last week's bag, washed and folded, and take this week's bag back to Flydry.">
-        <text class="big" x="280" y="58" text-anchor="middle" fill="#0F3D2E" font-size="40" font-weight="600" letter-spacing="-1.1">One visit</text>
-        <text class="sub" x="280" y="90" text-anchor="middle" fill="#55635E" font-size="18">a week, same evening</text>
+      <svg id="visit" viewBox="48 96 464 318" role="img" aria-label="Each week, one visit on the same evening: we arrive at your door with last week's bag, washed and folded, and take this week's bag back to Flydry.">
         <path id="v-road" d="M168 226 C 235 140, 325 140, 392 226" fill="none" stroke="#0F3D2E" stroke-opacity=".22" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
         <g transform="translate(92 250)"><circle r="40" fill="#fff" stroke="#0F3D2E" stroke-opacity=".25" stroke-width="2"/>
-          <path d="M-12 18 V-16 H12 V18 M-12 18 H12" fill="none" stroke="#0F3D2E" stroke-width="3" stroke-linejoin="round"/><circle cx="6" cy="2" r="2.2" fill="#0F3D2E"/>
+          <rect x="-12" y="-16" width="24" height="34" fill="#E9E2D6"/>
+          <g id="v-leaf"><rect x="-12" y="-16" width="24" height="34" fill="#fff" stroke="#0F3D2E" stroke-width="3" stroke-linejoin="round"/><circle cx="6" cy="2" r="2.2" fill="#0F3D2E"/></g>
+          <path d="M-12 18 V-16 H12 V18 M-15 18 H15" fill="none" stroke="#0F3D2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
           <text class="node" y="-54" text-anchor="middle" fill="#0F3D2E" font-size="15" font-weight="500">Your door</text></g>
         <g transform="translate(468 250)"><circle r="40" fill="#0F3D2E"/>
-          <rect x="-15" y="-17" width="30" height="34" rx="4" fill="none" stroke="#D99E5A" stroke-width="3"/>
+          <g id="v-machine"><rect x="-15" y="-17" width="30" height="34" rx="4" fill="none" stroke="#D99E5A" stroke-width="3"/>
           <circle cy="4" r="8.5" fill="none" stroke="#D99E5A" stroke-width="3"/><circle cx="-8" cy="-11" r="1.8" fill="#D99E5A"/>
+          <g transform="translate(0 4)"><g id="v-drum"><circle cx="0" cy="-3.4" r="3" fill="#F5F0E8"/><circle cx="3.1" cy="2" r="2.4" fill="#D99E5A"/><circle cx="-3" cy="2.1" r="2.1" fill="#F5F0E8"/></g></g></g>
+          <g id="v-bubbles" fill="none" stroke="#F5F0E8" stroke-width="1.5"><circle cx="-22" cy="-24" r="3.6"/><circle cx="19" cy="-28" r="3"/><circle cx="27" cy="-13" r="2.5"/></g>
           <text class="node" y="-54" text-anchor="middle" fill="#0F3D2E" font-size="15" font-weight="500">Flydry</text></g>
-        <line x1="40" y1="330" x2="520" y2="330" stroke="#E2DACD" stroke-width="1.5"/>
-        <g id="v-l1"><g id="v-i1" transform="translate(58 360) scale(.55)"></g><text class="key" x="84" y="366" fill="#0F3D2E" font-size="16" font-weight="600">This week's bag</text></g>
-        <g id="v-l2"><g id="v-i2" transform="translate(58 394) scale(.55)"></g><text class="key" x="84" y="400" fill="#0F3D2E" font-size="16" font-weight="600">Last week's bag, washed and folded</text></g>
-        <g id="v-bag1"></g><g id="v-bag2"></g><g id="v-van"></g>
+        <line x1="56" y1="330" x2="504" y2="330" stroke="#E2DACD" stroke-width="1.5"/>
+        <g id="v-l1"><g id="v-i1" transform="translate(68 360) scale(.55)"></g><text class="key" x="92" y="366" fill="#0F3D2E" font-size="16" font-weight="600">This week's bag</text></g>
+        <g id="v-l2"><g id="v-i2" transform="translate(68 394) scale(.55)"></g><text class="key" x="92" y="400" fill="#0F3D2E" font-size="16" font-weight="600">Last week's bag, washed and folded</text></g>
+        <g id="v-clothes"></g><g id="v-folded"></g><g id="v-bagA"></g><g id="v-bagB"></g><g id="v-van"></g><g id="v-stack"></g>
       </svg>
     </figure>
   </div>
@@ -259,35 +264,120 @@ footer a{color:var(--ink)}
       '<rect x="-23" y="-14" width="46" height="30" rx="9" fill="#0F3D2E"/><rect x="-12" y="-14" width="5" height="30" fill="#D99E5A"/><rect x="7" y="-14" width="5" height="30" fill="#D99E5A"/>' +
       (clean ? '<g class="badge" transform="translate(21 -15)"><circle r="9.5" fill="#fff" stroke="#D99E5A" stroke-width="2"/><path d="M-4.2 .2l2.8 2.8 5.4-5.6" fill="none" stroke="#0F3D2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>' +
         '<g class="spark" stroke="#D99E5A" stroke-width="2.2" stroke-linecap="round"><path d="M-30 -20l-6 -6"/><path d="M-32 -2h-8"/><path d="M30 6h8"/></g>' : "");
-    $("v-bag1").innerHTML = bag(false); $("v-bag2").innerHTML = bag(true);
+    $("v-bagA").innerHTML = bag(true); $("v-bagB").innerHTML = bag(true);
     $("v-i1").innerHTML = bag(false); $("v-i2").innerHTML = bag(true); $("v-i2").querySelector(".spark").remove();
     $("v-van").innerHTML = '<rect x="-30" y="-15" width="60" height="30" rx="15" fill="#D99E5A"/><g class="vanicon" transform="translate(-12 -12)"><path d="M2 6h11v10H2z M13 9h4.2l3.3 3.6V16H13z" fill="#0F3D2E"/><circle cx="6" cy="17" r="2.4" fill="#0F3D2E" stroke="#D99E5A" stroke-width="1.4"/><circle cx="16.5" cy="17" r="2.4" fill="#0F3D2E" stroke="#D99E5A" stroke-width="1.4"/></g>';
     const road = $("v-road"), L = road.getTotalLength(), DOOR = {x: 160, y: 300};
     const ease = x => { x = Math.max(0, Math.min(1, x)); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
     const seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
-    const icon = $("v-van").querySelector(".vanicon"), spark = $("v-bag2").querySelector(".spark"), badge = $("v-bag2").querySelector(".badge");
-    function draw(t) {
-      t %= 8;
-      const fade = 1 - seg(t, 7.2, 7.9), appear = seg(t, 0, .35);
-      const inn = ease(seg(t, .4, 2.4)), out = ease(seg(t, 3.6, 5.6));
-      const pos = t < 3.6 ? road.getPointAtLength(L * (1 - inn)) : road.getPointAtLength(L * out);
-      $("v-van").setAttribute("transform", `translate(${pos.x} ${pos.y})`); $("v-van").style.opacity = Math.min(fade, appear);
-      icon.setAttribute("transform", t < 3.0 ? "translate(12 -12) scale(-1 1)" : "translate(-12 -12)");
-      const top = {x: pos.x, y: pos.y - 34}, sw = ease(seg(t, 2.5, 3.4));
-      const c = t < 2.5 ? top : {x: top.x + (DOOR.x - top.x) * sw, y: top.y + (DOOR.y - top.y) * sw};
-      const d = t < 2.5 ? DOOR : (t < 3.6 ? {x: DOOR.x + (top.x - DOOR.x) * sw, y: DOOR.y + (top.y - DOOR.y) * sw} : top);
-      $("v-bag2").setAttribute("transform", `translate(${c.x} ${c.y})`); $("v-bag1").setAttribute("transform", `translate(${d.x} ${d.y})`);
-      $("v-bag2").style.opacity = Math.min(fade, appear); $("v-bag1").style.opacity = Math.min(appear, 1 - seg(t, 5.6, 6.2));
-      badge.style.opacity = seg(t, 3.2, 3.5);
-      const sp = seg(t, 3.3, 4.1); spark.style.opacity = sp > 0 && sp < 1 ? Math.sin(sp * Math.PI) : 0;
-      $("v-l1").style.opacity = (t < 2.5 || t >= 6.4 ? .45 : 1) * fade + (1 - fade) * .45;
-      $("v-l2").style.opacity = (t < 3.3 ? .45 : 1) * fade + (1 - fade) * .45;
+    const icon = $("v-van").querySelector(".vanicon");
+    const CLOTHES = [
+      '<path d="M-6 -5 L-2 -7 Q0 -5 2 -7 L6 -5 L8 -1 L5 0 L5 7 L-5 7 L-5 0 L-8 -1 Z" fill="#D99E5A"/>',
+      '<path d="M-3 -7 h5 v7 q0 2 2 2 h3 v4 h-7 q-3 0 -3 -4 z" fill="#0F3D2E"/>',
+      '<rect x="-7" y="-5" width="14" height="10" rx="2" fill="#E2DACD" stroke="#0F3D2E" stroke-width="1.4"/>'
+    ];
+    $("v-clothes").innerHTML = CLOTHES.map(c => "<g>" + c + "</g>").join("");
+    const items = [...$("v-clothes").children], FROM = {x: 92, y: 248};
+    // A closed loop of one week (seconds). Clothes go from your home into the bag, the van swaps it for last week's clean bag,
+    // the folded clothes go back into your home, and at Flydry the bag is washed, folded and packed for next week's visit.
+    const FOLDED = [
+      '<rect x="-9" y="-5" width="18" height="10" rx="2.5" fill="#F5F0E8" stroke="#0F3D2E" stroke-width="1.5"/><path d="M-9 0h18" stroke="#0F3D2E" stroke-width="1"/>',
+      '<rect x="-9" y="-5" width="18" height="10" rx="2.5" fill="#D99E5A"/><path d="M-9 0h18" stroke="#0F3D2E" stroke-opacity=".45" stroke-width="1"/>',
+      '<rect x="-9" y="-5" width="18" height="10" rx="2.5" fill="#0F3D2E"/><path d="M-9 0h18" stroke="#D99E5A" stroke-width="1"/>'
+    ];
+    $("v-folded").innerHTML = FOLDED.map(c => "<g>" + c + "</g>").join("");
+    $("v-stack").innerHTML = FOLDED.map((c, i) => `<g transform="translate(0 ${-i * 9})">${c}</g>`).join("");
+    const folded = [...$("v-folded").children], HOME = {x: 92, y: 250}, MACHINE = {x: 468, y: 254};
+    const T = 11;
+    const stepEls = [...document.querySelectorAll("#steps li")], howSec = document.querySelector(".how");
+    const arc = (a, b, e, h) => ({x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e - Math.sin(e * Math.PI) * h});
+    function door(t) {
+      const open = Math.max(seg(t, .2, .5) * (1 - seg(t, 2.3, 2.6)), seg(t, 5.0, 5.3) * (1 - seg(t, 7.0, 7.3)));
+      $("v-leaf").setAttribute("transform", `translate(-12 0) scale(${1 - .7 * open} 1) translate(12 0)`);
     }
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { draw(4.6); return; }
-    let visible = false, t0 = performance.now();
-    new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe($("visit"));
+    function machine(t) {
+      const run = seg(t, 7.1, 7.4) * (1 - seg(t, 9.0, 9.4));
+      $("v-drum").setAttribute("transform", `rotate(${Math.max(0, t - 7.1) * 2.6 * 360})`);
+      $("v-machine").setAttribute("transform", `translate(${run * Math.sin(t * 70) * .9} 0)`);
+      [...$("v-bubbles").children].forEach((b, i) => {
+        const k = ((t - 7.2 - i * .35) % 1.2 + 1.2) % 1.2 / 1.2;
+        b.setAttribute("transform", `translate(0 ${-k * 12})`);
+        b.style.opacity = run * (1 - k) * (t > 7.2 + i * .35 ? 1 : 0);
+      });
+    }
+    function draw(time) {
+      const n = Math.floor(time / T), t = time - n * T;
+      // the two bags take turns: one is this week's bag, the other last week's
+      const home = n % 2 ? $("v-bagB") : $("v-bagA"), clean = n % 2 ? $("v-bagA") : $("v-bagB");
+      const inn = ease(seg(t, 1.8, 3.6)), out = ease(seg(t, 4.8, 6.8));
+      const pos = t < 4.8 ? road.getPointAtLength(L * (1 - inn)) : road.getPointAtLength(L * out);
+      $("v-van").setAttribute("transform", `translate(${pos.x} ${pos.y})`);
+      icon.setAttribute("transform", t > 1.7 && t < 4.2 ? "translate(12 -12) scale(-1 1)" : "translate(-12 -12)");
+      const top = {x: pos.x, y: pos.y - 34}, sw = ease(seg(t, 3.7, 4.6));
+      door(t); machine(t);
+
+      // this week's bag: empty at the door, filled, swapped onto the van, taken into the machine
+      const fill = .8 + .2 * seg(t, .9, 2.3);
+      const h = t < 3.7 ? DOOR : (t < 4.8 ? {x: DOOR.x + (top.x - DOOR.x) * sw, y: DOOR.y + (top.y - DOOR.y) * sw} : top);
+      home.setAttribute("transform", `translate(${h.x} ${h.y}) scale(${t < 3.7 ? fill : 1})`);
+      home.style.opacity = 1 - seg(t, 6.8, 7.3);
+      home.querySelector(".badge").style.opacity = 0; home.querySelector(".spark").style.opacity = 0;
+      items.forEach((it, i) => {
+        const k = seg(t, .6 + i * .5, 1.2 + i * .5), e = ease(k), p = arc(FROM, {x: DOOR.x, y: DOOR.y - 10}, e, 40);
+        it.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${e * 220}) scale(${1.6 - .9 * e})`);
+        it.style.opacity = k > 0 && k < .97 ? 1 : 0;
+      });
+
+      // last week's bag: packed at Flydry, rides the van in, dropped at the door, unpacked into your home
+      const c = t < 3.7 ? top : {x: top.x + (DOOR.x - top.x) * sw, y: top.y + (DOOR.y - top.y) * sw};
+      const empty = 1 - .2 * seg(t, 5.4, 6.9);
+      clean.setAttribute("transform", `translate(${c.x} ${c.y}) scale(${empty})`);
+      clean.style.opacity = 1;
+      clean.querySelector(".badge").style.opacity = t < 6.9 ? 1 : 1 - seg(t, 6.9, 7.2);
+      const sp = seg(t, 4.4, 5.2); clean.querySelector(".spark").style.opacity = sp > 0 && sp < 1 ? Math.sin(sp * Math.PI) : 0;
+      folded.forEach((it, i) => {
+        const k = seg(t, 5.4 + i * .5, 6.0 + i * .5), e = ease(k), p = arc({x: DOOR.x, y: DOOR.y - 14}, HOME, e, 34);
+        it.setAttribute("transform", `translate(${p.x} ${p.y}) scale(${1.4 - .4 * e})`);
+        it.style.opacity = k > 0 && k < .97 ? 1 : 0;
+      });
+
+      // at Flydry: washed, folded and packed into next week's clean bag on the van
+      const up = ease(seg(t, 9.4, 10.2)), vanTop = road.getPointAtLength(L);
+      const st = arc(MACHINE, {x: vanTop.x, y: vanTop.y - 34}, up, 30);
+      $("v-stack").setAttribute("transform", `translate(${st.x} ${st.y}) scale(${.9 + .25 * up})`);
+      $("v-stack").style.opacity = t > 9.3 && t < 10.4 ? 1 : 0;
+      // next week's clean bag appears on the van; at the loop's end it becomes "clean" for the next round
+      const next = home; // the bag that went into the machine comes back out as the clean one
+      if (t >= 10.1) {
+        next.setAttribute("transform", `translate(${vanTop.x} ${vanTop.y - 34})`);
+        next.style.opacity = seg(t, 10.1, 10.5);
+        next.querySelector(".badge").style.opacity = seg(t, 10.1, 10.5);
+      }
+
+      // the three steps beside the picture: collect and hand back happen on the same visit, then wash, dry and fold
+      const visit = t > 3.6 && t < 7.0, wash = t >= 7.0 && t < 10.5;
+      stepEls.forEach((li, i) => li.classList.toggle("on", i === 1 ? wash : visit));
+      howSec.classList.toggle("sync", visit || wash);
+      const on1 = (t > .5 && t < 2.6) || (t > 3.7 && t < 7.3), on2 = (t > 4.2 && t < 7.3) || t > 9.4;
+      $("v-l1").style.opacity = on1 ? 1 : .45;
+      $("v-l2").style.opacity = on2 ? 1 : .45;
+    }
+    window.__flydryVisit = {draw: draw, pause: false};
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { draw(5.2); return; }
+    // plays three times from when it comes into view, then rests on the closing frame
+    const LOOPS = 3;
+    let started = false, visible = false, elapsed = 0, last = null;
+    new IntersectionObserver(es => { const e = es[es.length - 1]; visible = e.isIntersecting && e.intersectionRatio >= .3; if (visible) started = true; }, {threshold: [0, .3, .6]}).observe($("visit"));
     draw(0);
-    (function loop(now) { if (visible) draw((now - t0) / 1000); requestAnimationFrame(loop); })(t0);
+    (function loop(now) {
+      if (started && visible && !window.__flydryVisit.pause) {
+        if (last !== null) elapsed += Math.min(.1, (now - last) / 1000);
+        last = now;
+        if (elapsed >= LOOPS * T) { draw(LOOPS * T); return; }
+        draw(elapsed);
+      } else last = null;
+      requestAnimationFrame(loop);
+    })(performance.now());
   })();
 
   const copy = document.getElementById("copy");
