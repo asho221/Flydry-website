@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flydry Round Trip</title>
+<meta name="claude:search" content="A one-page website for Flydry Round Trip, a weekly laundry subscription in East London. A light, calm page with the embroidered green Flydry bag as the hero, an animated loop explaining the one-visit bag swap, what is included, common questions and a deep green sign-up section. Brand green and copper-gold used as accents, like a premium service landing page.">
+<meta name="description" content="One bag a week. We collect this week's and return last week's, washed and folded. £25 a week. Now boarding: E16.">
+<meta property="og:title" content="Flydry Round Trip">
+<meta property="og:description" content="Laundry on autopilot. One bag a week. We collect this week's and return last week's, washed and folded. £25 a week.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,75..125,400..900;1,75..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* Plan: a light page. White and cream carry it; brand green for type, buttons and the one sign-up section; copper-gold only as small accents. The bag is the hero; the loop explains the swap. */
+:root{color-scheme:light;--forest:#0F3D2E;--deep:#0A2B21;--gold:#D99E5A;--cream:#F5F0E8;--ink:#17231F;--muted:#55635E;--line:#E2DACD;--max:1160px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 "Archivo",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600;font-stretch:94%;line-height:1.02;letter-spacing:-.025em;margin:0;color:var(--forest)}
+h2{font-size:clamp(30px,3.6vw,44px)}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4.5vw,44px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:10px;background:var(--forest);color:var(--cream);font:inherit;font-weight:600;font-size:16.5px;letter-spacing:.005em;text-decoration:none;border:0;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--deep)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+section{padding:clamp(72px,10vw,128px) 0}
+.split{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,6vw,96px)}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.embedded .top,.embedded footer{display:none}
+.top{background:var(--cream)}
+.top .wrap{display:flex;align-items:center;height:84px}
+.top img{height:28px;width:auto;display:block}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a href="https://flydry.co.uk" target="_top" aria-label="Flydry home"><img src="logo.png" alt="Flydry" width="110" height="28"></a>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--cream);padding:clamp(24px,5vw,56px) 0 clamp(72px,10vw,120px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,5vw,72px);align-items:center}
+.eyebrow{font-size:17px;font-weight:600;color:var(--forest);letter-spacing:0}
+.hero h1{font-size:clamp(50px,7.2vw,96px);line-height:.96;letter-spacing:-.04em;margin-top:18px;max-width:9ch}
+.lede{font-size:clamp(19px,1.7vw,21px);line-height:1.5;margin-top:28px;max-width:33ch;color:var(--ink)}
+.price{display:flex;align-items:baseline;gap:10px;margin-top:34px}
+.price b{font-size:clamp(46px,4.6vw,58px);font-weight:600;font-stretch:94%;line-height:1;color:var(--forest);letter-spacing:-.03em}
+.price span{font-size:18px;color:var(--muted)}
+.offerline{margin-top:16px;padding-left:14px;border-left:2px solid var(--gold);font-size:16px;line-height:1.5;color:var(--ink);max-width:40ch}
+.offerline strong{font-weight:600}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:34px}
+.cta p{font-size:15.5px;color:var(--muted)}
+.bagshot{margin:0;text-align:center}
+.bagshot img{width:112%;max-width:none;height:auto;display:block;margin-left:-6%;mix-blend-mode:multiply}
+.bagshot figcaption{margin-top:6px;font-size:15px;color:var(--muted)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.bagshot img{width:100%;margin-left:0}.hero h1{max-width:none}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Flydry Round Trip</p>
+      <h1>Laundry on autopilot</h1>
+      <p class="lede">One bag a week. We collect this week's and return last week's, washed and folded.</p>
+      <p class="price"><b>£25</b><span>a week</span></p>
+      <p class="offerline"><strong>Limited offer for the first 100:</strong> first bag free, then £25 a week, charged as £50 every two weeks. Price guaranteed for one year, cancel any time.</p>
+      <div class="cta">
+        <a class="btn" href="#join" data-scroll="join">Claim the limited offer</a>
+        <p>Now boarding: E16.</p>
+      </div>
+    </div>
+    <figure class="bagshot">
+      <img src="bag.webp" alt="The green Flydry bag with copper straps and an embroidered Flydry logo" width="1400" height="831">
+      <figcaption>One 50-litre bag, around 10 kg. Whatever fits, we clean it.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.how .intro > p{color:var(--muted);font-size:18px;line-height:1.55;margin-top:18px;max-width:34ch}
+.how ol{list-style:none;margin:40px 0 0;padding:0}
+.how li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 12px;padding:20px 0;border-top:1px solid var(--line)}
+.how li:last-child{border-bottom:1px solid var(--line)}
+.how .n{font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.5}
+.how h3{font-size:19px;letter-spacing:-.01em;line-height:1.5;font-stretch:100%}
+.how li p{grid-column:2;color:var(--muted);font-size:16.5px;margin-top:2px}
+.how .split{align-items:center}
+.loop{margin:0}
+.loop svg{width:100%;height:auto;display:block;overflow:visible}
+.loop text{font-family:"Archivo",system-ui,sans-serif}
+@media(max-width:820px){.loop{max-width:560px;margin:8px auto 0;width:100%}}
+@media(max-width:600px){.loop .lbl{font-size:23px}.loop .big{font-size:54px}.loop .sub{font-size:23px}}
+</style>
+<section class="how" id="how">
+  <div class="wrap split">
+    <div class="intro">
+      <h2>How it works</h2>
+      <p>One visit a week, on the same evening every week, 6pm to 9pm. We'll confirm your evening when we call.</p>
+      <ol id="steps"></ol>
+    </div>
+    <figure class="loop" aria-label="Each week one visit: this week's bag goes to Flydry and last week's bag comes back washed and folded.">
+      <svg id="loop" viewBox="0 0 560 420" role="img" aria-hidden="true">
+        <defs>
+          <g id="bag">
+            <path d="M-9 -12 C-9 -26 9 -26 9 -12" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M-19 -12 H19 L22 20 Q22 24 18 24 H-18 Q-22 24 -22 20 Z"/>
+          </g>
+        </defs>
+        <ellipse cx="280" cy="210" rx="215" ry="150" fill="none" stroke="#0F3D2E" stroke-opacity=".28" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
+        <path id="out" d="M65 210 A215 150 0 0 1 495 210" fill="none"/>
+        <path id="back" d="M495 210 A215 150 0 0 1 65 210" fill="none"/>
+        <text class="lbl" x="280" y="44" text-anchor="middle" fill="#0F3D2E" font-size="16" font-weight="500">This week's bag</text>
+        <text class="lbl" x="280" y="392" text-anchor="middle" fill="#0F3D2E" font-size="16" font-weight="500">Last week's bag, washed and folded</text>
+        <text class="big" x="280" y="204" text-anchor="middle" fill="#0F3D2E" font-size="42" font-weight="600" letter-spacing="-1.2">One visit</text>
+        <text class="sub" x="280" y="238" text-anchor="middle" fill="#55635E" font-size="17">a week, same evening</text>
+        <g transform="translate(65 210)">
+          <circle r="40" fill="#FFFFFF" stroke="#0F3D2E" stroke-opacity=".3" stroke-width="2"/>
+          <path d="M-12 18 V-16 H12 V18 M-12 18 H12" fill="none" stroke="#0F3D2E" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="6" cy="2" r="2.2" fill="#0F3D2E"/>
+          <text class="lbl" y="68" text-anchor="middle" fill="#0F3D2E" font-size="15" font-weight="500">Your door</text>
+        </g>
+        <g transform="translate(495 210)">
+          <circle r="40" fill="#0F3D2E"/>
+          <rect x="-15" y="-17" width="30" height="34" rx="4" fill="none" stroke="#D99E5A" stroke-width="3"/>
+          <circle cy="4" r="8.5" fill="none" stroke="#D99E5A" stroke-width="3"/>
+          <circle cx="-8" cy="-11" r="1.8" fill="#D99E5A"/>
+          <text class="lbl" y="68" text-anchor="middle" fill="#0F3D2E" font-size="15" font-weight="500">Flydry</text>
+        </g>
+        <g fill="#D99E5A" stroke="#D99E5A">
+          <use href="#bag"/>
+          <animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.72;1" calcMode="linear"><mpath href="#out"/></animateMotion>
+        </g>
+        <g fill="#0F3D2E" stroke="#0F3D2E">
+          <use href="#bag"/>
+          <animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.72;1" calcMode="linear"><mpath href="#back"/></animateMotion>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<style>
+.plan{background:var(--cream)}
+.plan dl{margin:0}
+.plan dl div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 24px;padding:20px 0;border-top:1px solid var(--line)}
+.plan dl div:last-child{border-bottom:1px solid var(--line)}
+.plan dt{font-weight:600;color:var(--forest)}
+.plan dd{margin:0;color:var(--ink);max-width:52ch}
+@media(max-width:520px){.plan dl div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="plan" id="included">
+  <div class="wrap split">
+    <h2>What's included</h2>
+    <dl id="included-list"></dl>
+  </div>
+</section>
+
+<style>
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px;padding:16px 0;font-size:18.5px;font-weight:500;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--forest)}
+.faq summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.faq .a{padding:0 0 24px;color:var(--muted);max-width:58ch}.faq .a p+ul,.faq .a ul+p{margin-top:10px}.faq ul{margin:0;padding-left:1.2em}.faq li{margin:3px 0}
+</style>
+<section class="faq" id="questions">
+  <div class="wrap split">
+    <h2>Questions</h2>
+    <div id="faq-list"></div>
+  </div>
+</section>
+
+<style>
+.join{background:var(--forest);color:var(--cream)}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.join h2{color:#fff;max-width:12ch}
+.join .intro p{font-size:18.5px;line-height:1.55;margin-top:22px;max-width:36ch;color:#DCE4E0}
+.join .intro p.gold{color:var(--gold);font-weight:500}
+.card{background:var(--cream);color:var(--ink);border-radius:16px;padding:clamp(24px,3.4vw,40px)}
+.card ol{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.card li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:4px 12px}
+.card .n{font-weight:600;color:#85582A;font-variant-numeric:tabular-nums;line-height:1.5}
+.card h3{font-size:19px;letter-spacing:-.01em;line-height:1.5;font-stretch:100%}
+.card li p{grid-column:2;color:var(--muted);font-size:16.5px}
+.code{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:10px 10px 10px 16px;border:1.5px dashed var(--gold);border-radius:10px;background:#fff}
+.code b{font-size:22px;letter-spacing:.08em;color:var(--forest)}
+.copy{flex:none;white-space:nowrap;font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--cream);color:var(--forest);cursor:pointer}
+.copy:hover{border-color:var(--forest)}
+.card .btn{width:100%;margin-top:28px}
+.card .note{margin-top:16px;font-size:15.5px;color:var(--muted);text-align:center}
+.card .note a{color:var(--forest);font-weight:600}
+@media(max-width:860px){.join .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.code{grid-column:1/-1}.code b{font-size:19px;letter-spacing:.06em}}
+</style>
+<section class="join" id="join">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Limited offer for the first 100</h2>
+      <p class="gold">Your first bag is free and your price is guaranteed for one year. It will not increase for any reason, and you can cancel any time.</p>
+      <p>After your free first bag, it's £25 a week, charged as £50 every two weeks to the card you save when you sign up. Nothing is charged until we hand back your first bag.</p>
+    </div>
+    <div class="card">
+      <ol>
+        <li><span class="n">1</span><h3>Sign up with Flydry</h3><p>Create your account and save your card.</p></li>
+        <li><span class="n">2</span><h3>Book your first collection with this code</h3><p>It makes your first bag free.</p>
+          <div class="code"><b id="promo">ROUNDTRIP</b><button class="copy" type="button" id="copy">Copy code</button></div></li>
+        <li><span class="n">3</span><h3>We call you</h3><p>Within 24 hours, to confirm your evening.</p></li>
+      </ol>
+      <a class="btn" href="https://flydry.co.uk/book" target="_top">Sign up and claim your free bag</a>
+      <p class="note">Rather talk first? Call <a href="tel:+442074767357" target="_top">020 7476 7357</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:#fff;color:var(--muted);padding:44px 0;font-size:15px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px;align-items:center}
+footer img{height:24px;width:auto;display:block}
+footer p{line-height:1.7}
+footer a{color:var(--ink)}
+</style>
+<footer>
+  <div class="wrap">
+    <img src="logo.png" alt="Flydry" width="94" height="24">
+    <p>7 Gallions Road, Gallions Reach, London<br><a href="tel:+442074767357" target="_top">020 7476 7357</a><br><a href="mailto:hello@flydry.co.uk" target="_top">hello@flydry.co.uk</a></p>
+    <p><a href="https://flydry.co.uk" target="_top">flydry.co.uk</a> &nbsp; <a href="https://flydry.co.uk/privacy-policy" target="_top">Privacy policy</a><br>© 2026 Flydry Cleaning Services Ltd</p>
+  </div>
+</footer>
+
+<script>
+{
+  const steps = [
+    ["Collect", "We collect your bag every week."],
+    ["Wash, dry and fold", "We wash, dry and fold it."],
+    ["Hand back", "We hand back last week's bag on the same visit."]
+  ];
+  document.getElementById("steps").innerHTML = steps.map((s, i) =>
+    `<li><span class="n">${i + 1}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join("");
+
+  const included = [
+    ["Price", "£25 a week for one 50-litre bag (around 10 kg), washed, dried and folded, charged as £50 every two weeks. Whatever fits in the bag, we clean it. No weighing."],
+    ["What fits", "A couple's weekly laundry."],
+    ["Add-ons", "Dry cleaning, shoe cleaning and repairs at 20% off. Hand them over with your bag and they come back on the next drop."],
+    ["Not included", "Duvets and pillows, curtains, heavy winter coats and delicates. These go as add-ons or are charged separately."]
+  ];
+  document.getElementById("included-list").innerHTML = included.map(r =>
+    `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
+
+  const faq = [
+    ["Which day and time do you collect?", "The same evening every week, between 6pm and 9pm. The evening depends on your postcode, and we'll confirm it when we call. It will be the same every week unless we agree otherwise."],
+    ["When do I pay?", "You save your card when you sign up, and nothing is charged until we hand back your free first bag. From that visit it's £25 a week, charged as £50 every two weeks."],
+    ["How big is the bag?", "50 litres. It holds around 10 kg of laundry. Whatever fits in the bag, we clean it. No weighing."],
+    ["What does a full bag look like?", "<p>It fits a couple's weekly laundry. For one person, it fits a week of clothes plus a bed set and towels, for example:</p><ul><li>1 double bed set (fitted sheet, duvet cover and 2 pillowcases)</li><li>2 bath towels and 2 hand towels</li><li>7 T-shirts</li><li>2 shirts or blouses</li><li>3 trousers or jeans</li><li>2 hoodies or jumpers</li><li>7 pairs of underwear and 7 pairs of socks</li><li>2 sets of gym wear</li><li>1 set of pyjamas</li></ul>"],
+    ["Do I wait a week for my laundry?", "Only the first week. After that, a clean bag comes back every time one goes out. Anything urgent can be dropped at the shop."],
+    ["What if I'm not home?", "Leave it with the concierge or in the parcel room."],
+    ["Can I add extra bags?", "Yes. You can add more bags and they are charged accordingly. One-off extra bags can be requested with notice."],
+    ["Can I cancel?", "Yes. It is a rolling plan, so you can cancel any time."],
+    ["What's not included?", "Duvets and pillows, curtains, heavy winter coats and delicates. These go as add-ons or are charged separately."]
+  ];
+  document.getElementById("faq-list").innerHTML = faq.map(q =>
+    `<details><summary>${q[0]}</summary><div class="a">${q[1].startsWith("<") ? q[1] : "<p>" + q[1] + "</p>"}</div></details>`).join("");
+
+  const svg = document.getElementById("loop");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches && svg.pauseAnimations) {
+    svg.setCurrentTime(1.8); svg.pauseAnimations();
+  }
+
+  const copy = document.getElementById("copy");
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText("ROUNDTRIP"); copy.textContent = "Copied"; }
+    catch { const r = document.createRange(); r.selectNodeContents(document.getElementById("promo")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); copy.textContent = "Selected"; }
+    setTimeout(() => { copy.textContent = "Copy code"; }, 2500);
+  });
+
+  // When this page is embedded on flydry.co.uk: hide its own header and footer, tell the page its height, and scroll the page to the sign-up.
+  const embedded = window.self !== window.top;
+  if (embedded) {
+    document.documentElement.classList.add("embedded");
+    const send = () => parent.postMessage({type: "flydry-roundtrip-height", height: document.documentElement.scrollHeight}, "*");
+    new ResizeObserver(send).observe(document.body); addEventListener("load", send); send();
+  }
+  document.querySelectorAll("[data-scroll]").forEach(a => a.addEventListener("click", e => {
+    const target = document.getElementById(a.dataset.scroll);
+    if (!embedded || !target) return;
+    e.preventDefault();
+    parent.postMessage({type: "flydry-roundtrip-scroll", top: target.getBoundingClientRect().top + scrollY}, "*");
+  }));
+}
+</script>
+</body>
+</html>
