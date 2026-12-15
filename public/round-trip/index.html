@@ -36,6 +36,8 @@ section{padding:clamp(72px,10vw,128px) 0}
 
 <style>
 .embedded .top,.embedded footer{display:none}
+html.embedded,html.embedded body{background:var(--forest)}
+.embedded .how,.embedded .faq{background:#fff}
 .top{background:var(--cream)}
 .top .wrap{display:flex;align-items:center;height:84px}
 .top img{height:28px;width:auto;display:block}
@@ -181,7 +183,7 @@ section{padding:clamp(72px,10vw,128px) 0}
 </section>
 
 <style>
-.join{background:var(--forest);color:var(--cream)}
+.join{background:var(--forest);color:var(--cream);scroll-margin-top:96px}
 .join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
 .join h2{color:#fff;max-width:12ch}
 .join .intro p{font-size:18.5px;line-height:1.55;margin-top:22px;max-width:36ch;color:#DCE4E0}
@@ -282,18 +284,24 @@ footer a{color:var(--ink)}
     setTimeout(() => { copy.textContent = "Copy code"; }, 2500);
   });
 
-  // When this page is embedded on flydry.co.uk: hide its own header and footer, tell the page its height, and scroll the page to the sign-up.
+  // When this page is embedded on flydry.co.uk: hide its own header and footer. If the site has the Round Trip helper script,
+  // it answers our hello: then the page reports its height and asks the site to scroll. Without it, the page scrolls itself.
   const embedded = window.self !== window.top;
+  let siteHelper = false;
   if (embedded) {
     document.documentElement.classList.add("embedded");
-    const send = () => parent.postMessage({type: "flydry-roundtrip-height", height: document.documentElement.scrollHeight}, "*");
-    new ResizeObserver(send).observe(document.body); addEventListener("load", send); send();
+    addEventListener("message", e => { if (e.data && e.data.type === "flydry-roundtrip-ack") { siteHelper = true; sendHeight(); } });
+    const hello = () => parent.postMessage({type: "flydry-roundtrip-hello"}, "*");
+    const sendHeight = () => parent.postMessage({type: "flydry-roundtrip-height", height: Math.ceil(document.body.getBoundingClientRect().height)}, "*");
+    new ResizeObserver(sendHeight).observe(document.body);
+    hello(); addEventListener("load", () => { hello(); sendHeight(); }); setTimeout(hello, 1500);
   }
   document.querySelectorAll("[data-scroll]").forEach(a => a.addEventListener("click", e => {
     const target = document.getElementById(a.dataset.scroll);
     if (!embedded || !target) return;
     e.preventDefault();
-    parent.postMessage({type: "flydry-roundtrip-scroll", top: target.getBoundingClientRect().top + scrollY}, "*");
+    if (siteHelper) parent.postMessage({type: "flydry-roundtrip-scroll", top: target.getBoundingClientRect().top + scrollY}, "*");
+    else target.scrollIntoView({behavior: "smooth", block: "start"});
   }));
 }
 </script>
