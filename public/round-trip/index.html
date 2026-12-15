@@ -237,8 +237,8 @@ footer a{color:var(--ink)}
   const included = [
     ["Price", "£25 a week for one 50-litre bag (around 10 kg), washed, dried and folded, charged every two weeks. Whatever fits in the bag, we clean it. No weighing."],
     ["What fits", "A couple's weekly laundry."],
-    ["Add-ons", "Dry cleaning, shoe cleaning and repairs at 20% off. Hand them over with your bag and they come back on the next drop."],
-    ["Not included", "Duvets and pillows, curtains, heavy winter coats and delicates. These go as add-ons or are charged separately."]
+    ["Add-ons", "Anything not included can be added to your collection at 20% off. Hand it over with your bag and it comes back on the next drop."],
+    ["Not included", "Duvets and pillows, curtains, heavy winter coats, delicates, dry cleaning, shoes, and tailoring or repairs. You can add any of these to your collection, charged separately at 20% off."]
   ];
   document.getElementById("included-list").innerHTML = included.map(r =>
     `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
@@ -248,11 +248,11 @@ footer a{color:var(--ink)}
     ["When do I pay?", "You save your card when you sign up, and nothing is charged until we hand back your free first bag. From that visit it's £25 a week, charged every two weeks."],
     ["How big is the bag?", "50 litres. It holds around 10 kg of laundry. Whatever fits in the bag, we clean it. No weighing."],
     ["What does a full bag look like?", "<p>It fits a couple's weekly laundry. For one person, it fits a week of clothes plus a bed set and towels, for example:</p><ul><li>1 double bed set (fitted sheet, duvet cover and 2 pillowcases)</li><li>2 bath towels and 2 hand towels</li><li>7 T-shirts</li><li>2 shirts or blouses</li><li>3 trousers or jeans</li><li>2 hoodies or jumpers</li><li>7 pairs of underwear and 7 pairs of socks</li><li>2 sets of gym wear</li><li>1 set of pyjamas</li></ul>"],
-    ["Do I wait a week for my laundry?", "Only the first week. After that, a clean bag comes back every time one goes out. Anything urgent can be dropped at the shop."],
-    ["What if I'm not home?", "Leave it with the concierge or in the parcel room."],
+    ["Do I wait a week for my laundry?", "Each bag comes back washed and folded on your next visit, a week later. From your second visit, every time we take a bag we hand back a clean one, so there's no gap after the first week."],
+    ["What if I'm not home?", "Leave it with the concierge, in the parcel room, or anywhere else you're happy with. Just let us know."],
     ["Can I add extra bags?", "Yes. You can add more bags and they are charged accordingly. One-off extra bags can be requested with notice."],
     ["Can I cancel?", "Yes. It is a rolling plan, so you can cancel any time."],
-    ["What's not included?", "Duvets and pillows, curtains, heavy winter coats and delicates. These go as add-ons or are charged separately."]
+    ["What's not included?", "Duvets and pillows, curtains, heavy winter coats, delicates, dry cleaning, shoes, and tailoring or repairs. You can add any of these to your collection, charged separately at 20% off."]
   ];
   document.getElementById("faq-list").innerHTML = faq.map(q =>
     `<details><summary>${q[0]}</summary><div class="a">${q[1].startsWith("<") ? q[1] : "<p>" + q[1] + "</p>"}</div></details>`).join("");
