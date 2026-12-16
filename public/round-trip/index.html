@@ -448,6 +448,9 @@ footer a{color:var(--ink)}
         const onWaitlist = d.list === "waitlist";
         document.getElementById("done-title").textContent = onWaitlist ? "You're on the waitlist." : "You've reserved one of the first 100 places.";
         document.getElementById("done-text").textContent = onWaitlist ? "We'll call you if a place frees up. We've also sent this to your email." : "We'll call you within 24 hours to confirm. We've also sent this to your email.";
+        // Tell flydry.co.uk that a reservation went through, so its Tag Manager can count it for the ads (only if the visitor allowed advertising cookies there).
+        // No personal details are sent: just which list it went on, and an id so the same reservation is not counted twice if it is later also sent from the server.
+        if (embedded) parent.postMessage({type: "flydry-roundtrip-reserved", list: onWaitlist ? "waitlist" : "first100", eventId: (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2))}, "*");
       }
       document.getElementById("reserve-open").hidden = true;
       document.getElementById("reserve-done").hidden = false;
