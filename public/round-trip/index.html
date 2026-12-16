@@ -84,7 +84,7 @@ svg.flight{position:absolute;left:-6%;top:0;width:112%;height:auto;overflow:visi
     <figure class="bagshot">
       <svg class="flight" viewBox="0 0 1000 594" aria-hidden="true"><polyline class="f-line" fill="none" stroke="#0F3D2E" stroke-opacity=".6" stroke-width="1.6" stroke-linejoin="round"/><g class="f-peg"></g><g class="f-peg"></g><g class="f-peg"></g><g class="f-tag"><rect fill="#F5F0E8" stroke="#D99E5A" stroke-width="1.4"/><text fill="#0F3D2E" font-weight="600" text-anchor="middle" dominant-baseline="central">First bag free</text></g><g class="f-plane"></g></svg>
       <img src="bag.webp" alt="The green Flydry bag with copper straps and an embroidered Flydry logo" width="1400" height="831">
-      <figcaption>One 50-litre bag, around 10 kg. Whatever fits, we clean it.</figcaption>
+      <figcaption>One 75-litre bag, around 12 kg. Whatever fits, we clean it.</figcaption>
     </figure>
   </div>
 </section>
@@ -232,15 +232,16 @@ footer a{color:var(--ink)}
 {
   const steps = [
     ["Collect", "We collect your bag every week."],
-    ["Wash, dry and fold", "We wash, dry and fold it."],
+    ["Wash, dry and fold", "We wash, dry and fold it, with lights and darks washed separately."],
     ["Hand back", "We hand back last week's bag on the same visit."]
   ];
   document.getElementById("steps").innerHTML = steps.map((s, i) =>
     `<li><span class="n">${i + 1}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join("");
 
   const included = [
-    ["Price", "£25 a week for one 50-litre bag (around 10 kg), washed, dried and folded, charged every two weeks. Whatever fits in the bag, we clean it. No weighing."],
-    ["What fits", "A couple's weekly laundry."],
+    ["Price", "£25 a week for one 75-litre bag (around 12 kg), washed, dried and folded, charged every two weeks. Whatever fits in the bag, we clean it. No weighing."],
+    ["Washing", "Lights and darks washed separately, included in the price."],
+    ["What fits", "A couple's everyday clothes and linens for a week. Larger families may need an extra bag."],
     ["Add-ons", "Anything not included can be added to your collection at 20% off. Hand it over with your bag and it comes back on the next drop."],
     ["Not included", "Duvets and pillows, curtains, heavy winter coats, delicates, dry cleaning, shoes, and tailoring or repairs. You can add any of these to your collection, charged separately at 20% off."]
   ];
@@ -250,8 +251,8 @@ footer a{color:var(--ink)}
   const faq = [
     ["Which day and time do you collect?", "The same evening every week, between 6pm and 9pm. The evening depends on your postcode, and we'll confirm it when we call. It will be the same every week unless we agree otherwise."],
     ["When do I pay?", "You save your card when you sign up, and nothing is charged until we hand back your free first bag. From that visit it's £25 a week, charged every two weeks."],
-    ["How big is the bag?", "50 litres. It holds around 10 kg of laundry. Whatever fits in the bag, we clean it. No weighing."],
-    ["What does a full bag look like?", "<p>It fits a couple's weekly laundry. For one person, it fits a week of clothes plus a bed set and towels, for example:</p><ul><li>1 double bed set (fitted sheet, duvet cover and 2 pillowcases)</li><li>2 bath towels and 2 hand towels</li><li>7 T-shirts</li><li>2 shirts or blouses</li><li>3 trousers or jeans</li><li>2 hoodies or jumpers</li><li>7 pairs of underwear and 7 pairs of socks</li><li>2 sets of gym wear</li><li>1 set of pyjamas</li></ul>"],
+    ["How big is the bag?", "75 litres, about 55 × 45 × 33 cm. It holds around 12 kg of laundry. Whatever fits in the bag, we clean it. No weighing."],
+    ["What does a full bag look like?", "<p>It holds around 12 kg: a couple's everyday clothes for a week, or one person's clothes plus a double bed set and towels, like this:</p><ul><li>1 double bed set (fitted sheet, duvet cover and 2 pillowcases)</li><li>2 bath towels and 2 hand towels</li><li>7 T-shirts</li><li>2 shirts or blouses</li><li>3 trousers or jeans</li><li>2 hoodies or jumpers</li><li>7 pairs of underwear and 7 pairs of socks</li><li>2 sets of gym wear</li><li>1 set of pyjamas</li></ul>"],
     ["Do I wait a week for my laundry?", "Each bag comes back washed and folded on your next visit, a week later. From your second visit, every time we take a bag we hand back a clean one, so there's no gap after the first week."],
     ["What if I'm not home?", "Leave it with the concierge, in the parcel room, or anywhere else you're happy with. Just let us know."],
     ["Can I add extra bags?", "Yes. You can add more bags and they are charged accordingly. One-off extra bags can be requested with notice."],
