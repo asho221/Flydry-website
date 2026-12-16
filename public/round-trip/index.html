@@ -52,6 +52,7 @@ html.embedded,html.embedded body{background:var(--forest)}
 .hero{background:var(--cream);padding:clamp(24px,5vw,56px) 0 clamp(72px,10vw,120px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,5vw,72px);align-items:center}
 .eyebrow{font-size:17px;font-weight:600;color:var(--forest);letter-spacing:0}
+.soon{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;background:var(--gold);color:#fff;font-size:13px;font-weight:600;line-height:1.4;vertical-align:2px;white-space:nowrap}
 .hero h1{font-size:clamp(50px,7.2vw,96px);line-height:.96;letter-spacing:-.04em;margin-top:18px;max-width:9ch}
 .lede{font-size:clamp(19px,1.7vw,21px);line-height:1.5;margin-top:28px;max-width:33ch;color:var(--ink)}
 .price{display:flex;align-items:baseline;gap:10px;margin-top:34px}
@@ -74,7 +75,7 @@ svg.flight{position:absolute;left:-6%;top:0;width:112%;height:auto;overflow:visi
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="eyebrow">Flydry Round Trip</p>
+      <p class="eyebrow">Flydry Round Trip <span class="soon">Launching soon</span></p>
       <h1>Laundry on autopilot</h1>
       <p class="lede">One bag a week. We collect this week's and return last week's, washed and folded.</p>
       <p class="price"><span class="vh">Standard price </span><s>£35</s><span class="vh">. Launch price </span><b>£25</b><span>a week</span></p>
@@ -199,6 +200,7 @@ svg.flight{position:absolute;left:-6%;top:0;width:112%;height:auto;overflow:visi
   <div class="wrap">
     <div class="intro">
       <h2>Launch offer for the first 100</h2>
+      <p class="soonline"><span class="soon" style="margin-left:0">Launching soon</span></p>
       <p class="gold">Your first bag is free and your price is guaranteed for as long as you stay subscribed. It will not increase for any reason, and you can cancel any time.</p>
       <p>After your free first bag, it's £25 a week, charged every two weeks to the card you save when you sign up. Nothing is charged until we hand back your first bag.</p>
     </div>
