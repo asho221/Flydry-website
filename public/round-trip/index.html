@@ -115,7 +115,7 @@ svg.flight{position:absolute;left:-6%;top:0;width:112%;height:auto;overflow:visi
   <div class="wrap split">
     <div class="intro">
       <h2>How it works</h2>
-      <p>One visit a week, on the same evening every week, 6pm to 9pm. We'll confirm your evening when we call.</p>
+      <p>One visit a week, on a set day each week, in the evening. We'll confirm your day when we call.</p>
       <ol id="steps"></ol>
     </div>
     <figure class="loop">
@@ -219,12 +219,12 @@ svg.flight{position:absolute;left:-6%;top:0;width:112%;height:auto;overflow:visi
       <h2>Launch offer for the first 100</h2>
       <p class="soonline"><span class="soon" style="margin-left:0">Launching soon</span></p>
       <p class="gold">Your first bag is free and your price is guaranteed for as long as you stay subscribed. It will not increase for any reason, and you can cancel any time.</p>
-      <p>After your free first bag, it's £25 a week, charged every two weeks. We set up your card when we call you, and nothing is charged until we hand back your first bag.</p>
+      <p>Your first two weeks cost £25, because your first bag is free. After that, it's £50 every two weeks. You pay nothing until we book your first collection.</p>
     </div>
     <div class="card" id="reserve-card">
       <div id="reserve-open">
         <h3 class="rtitle" id="reserve-title">Reserve your place now</h3>
-        <p class="rsub" id="reserve-sub">No payment. No commitment. We'll call you within 24 hours to confirm and set everything up.</p>
+        <p class="rsub" id="reserve-sub">No payment. No commitment. A member of our team will call you soon to confirm and set everything up.</p>
         <form id="reserve" novalidate>
           <label class="f"><span>Name</span><input name="name" autocomplete="name" required></label>
           <label class="f"><span>Mobile</span><input name="mobile" type="tel" autocomplete="tel" inputmode="tel" required></label>
@@ -238,7 +238,7 @@ svg.flight{position:absolute;left:-6%;top:0;width:112%;height:auto;overflow:visi
       <div class="done" id="reserve-done" role="status" hidden>
         <span class="tick" aria-hidden="true"></span>
         <h3 id="done-title">You've reserved one of the first 100 places.</h3>
-        <p id="done-text">We'll call you within 24 hours to confirm. We've also sent this to your email.</p>
+        <p id="done-text">A member of our team will call you soon to confirm. We've also sent this to your email.</p>
       </div>
       <p class="note">Rather talk first? Call <a href="tel:+442074767357" target="_top">020 7476 7357</a></p>
     </div>
@@ -281,8 +281,8 @@ footer a{color:var(--ink)}
     `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
 
   const faq = [
-    ["Which day and time do you collect?", "The same evening every week, between 6pm and 9pm. The evening depends on your postcode, and we'll confirm it when we call. It will be the same every week unless we agree otherwise."],
-    ["When do I pay?", "We set up your card when we call you, and nothing is charged until we hand back your free first bag. From that visit it's £25 a week on the launch offer, charged every two weeks."],
+    ["Which day and time do you collect?", "A set day each week, in the evening. The day depends on your postcode, and we'll confirm it when we call. It will be the same every week unless we agree otherwise."],
+    ["When do I pay?", "When we book your first collection. Your first two weeks cost £25, because your first bag is free. After that, it's £50 every two weeks."],
     ["How big is the bag?", "75 litres, about 55 × 45 × 33 cm. It holds around 12 kg of laundry. Whatever fits in the bag, we clean it. No weighing."],
     ["What does a full bag look like?", "<p>It holds around 12 kg: a couple's everyday clothes for a week, or one person's clothes plus a double bed set and towels, like this:</p><ul><li>1 double bed set (fitted sheet, duvet cover and 2 pillowcases)</li><li>2 bath towels and 2 hand towels</li><li>7 T-shirts</li><li>2 shirts or blouses</li><li>3 trousers or jeans</li><li>2 hoodies or jumpers</li><li>7 pairs of underwear and 7 pairs of socks</li><li>2 sets of gym wear</li><li>1 set of pyjamas</li></ul>"],
     ["Do I wait a week for my laundry?", "Each bag comes back washed and folded on your next visit, a week later. From your second visit, every time we take a bag we hand back a clean one, so there's no gap after the first week."],
@@ -447,7 +447,10 @@ footer a{color:var(--ink)}
         if (!d.ok) throw new Error("not saved");
         const onWaitlist = d.list === "waitlist";
         document.getElementById("done-title").textContent = onWaitlist ? "You're on the waitlist." : "You've reserved one of the first 100 places.";
-        document.getElementById("done-text").textContent = onWaitlist ? "We'll call you if a place frees up. We've also sent this to your email." : "We'll call you within 24 hours to confirm. We've also sent this to your email.";
+        const outside = !onWaitlist && d.area === "outside";
+        document.getElementById("done-text").textContent = onWaitlist ? "We'll call you if a place frees up. We've also sent this to your email."
+          : outside ? "We're not collecting in your area yet, but we've seen demand from your postcode and we'll be launching there soon. A member of our team will call you once we're launching in your area. We've also sent this to your email."
+          : "A member of our team will call you soon to confirm. We've also sent this to your email.";
         // Tell flydry.co.uk that a reservation went through, so its Tag Manager can count it for the ads (only if the visitor allowed advertising cookies there).
         // No personal details are sent: just which list it went on, and an id so the same reservation is not counted twice if it is later also sent from the server.
         if (embedded) parent.postMessage({type: "flydry-roundtrip-reserved", list: onWaitlist ? "waitlist" : "first100", eventId: (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2))}, "*");
